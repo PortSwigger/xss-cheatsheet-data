@@ -6520,6 +6520,12 @@
         "code": "<microphone onvalidationstatuschange=alert(1)>",
         "browsers": ["chrome"],
         "interaction": false
+      },
+      {
+        "tag": "install",
+        "code": "<install onvalidationstatuschange=alert(1)>",
+        "browsers": ["chrome"],
+        "interaction": false
       }
     ]
   },
@@ -6591,6 +6597,17 @@
       {
         "tag": "usermedia",
         "code": "<usermedia onstream=alert(1)>",
+        "browsers": ["chrome"],
+        "interaction": true
+      }
+    ]
+  },
+  "oninstallresult": {
+    "description": "Fires when an install attempt completes",
+    "tags": [
+      {
+        "tag": "oninstallresult",
+        "code": "<install oninstallresult=alert(1) installurl=x>",
         "browsers": ["chrome"],
         "interaction": true
       }
