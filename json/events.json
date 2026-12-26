@@ -6595,5 +6595,111 @@
         "interaction": true
       }
     ]
+  },
+  "onseeked(fragment)": {
+    "description": "Fires when the video/audio jumps to the time given in the URL fragment",
+    "tags": [
+      {
+        "tag": "video",
+        "code": "<video onseeked=alert(1)><source src=validvideo.mp4#t=1 type=video/mp4></video>",
+        "browsers": ["chrome", "firefox"],
+        "interaction": false
+      },
+      {
+        "tag": "audio",
+        "code": "<audio onseeked=alert(1)><source src=validaudio.wav#t=1 type=audio/wav></audio>",
+        "browsers": ["chrome", "firefox"],
+        "interaction": false
+      }
+    ]
+  },
+  "onseeking(fragment)": {
+    "description": "Fires when the video/audio starts jumping to the time given in the URL fragment",
+    "tags": [
+      {
+        "tag": "video",
+        "code": "<video onseeking=alert(1)><source src=validvideo.mp4#t=1 type=video/mp4></video>",
+        "browsers": ["chrome", "firefox"],
+        "interaction": false
+      },
+      {
+        "tag": "audio",
+        "code": "<audio onseeking=alert(1)><source src=validaudio.wav#t=1 type=audio/wav></audio>",
+        "browsers": ["chrome", "firefox"],
+        "interaction": false
+      }
+    ]
+  },
+  "onpause(ended)": {
+    "description": "Fires when the video reaches the end and pauses itself",
+    "tags": [
+      {
+        "tag": "video",
+        "code": "<video autoplay muted onpause=alert(1)><source src=validvideo.mp4 type=video/mp4></video>",
+        "browsers": ["chrome", "firefox"],
+        "interaction": false
+      }
+    ]
+  },
+  "onblur(animation)": {
+    "description": "Fires when a focused element is hidden by a CSS animation",
+    "tags": [
+      {
+        "tag": "*",
+        "code": "<style>@keyframes x{to{visibility:hidden}}</style><* onblur=alert(1) autofocus tabindex=1 style=\"animation:x 1ms forwards\">test</*>",
+        "browsers": ["chrome", "firefox"],
+        "interaction": false
+      }
+    ]
+  },
+  "onfocusout(animation)": {
+    "description": "Fires when a focused element is hidden by a CSS animation",
+    "tags": [
+      {
+        "tag": "*",
+        "code": "<style>@keyframes x{to{visibility:hidden}}</style><* onfocusout=alert(1) autofocus tabindex=1 style=\"animation:x 1ms forwards\">test</*>",
+        "browsers": ["chrome", "firefox"],
+        "interaction": false
+      }
+    ]
+  },
+  "ontoggle(interestfor)": {
+    "description": "Fires when a popover is opened by an interest invoker that receives focus",
+    "tags": [
+      {
+        "tag": "*",
+        "code": "<button interestfor=x autofocus>XSS</button><* ontoggle=alert(1) popover id=x>XSS</*>",
+        "browsers": ["chrome"],
+        "interaction": false
+      }
+    ]
+  },
+  "onbeforetoggle(interestfor)": {
+    "description": "Fires before a popover is opened by an interest invoker that receives focus",
+    "tags": [
+      {
+        "tag": "*",
+        "code": "<button interestfor=x autofocus>XSS</button><* onbeforetoggle=alert(1) popover id=x>XSS</*>",
+        "browsers": ["chrome"],
+        "interaction": false
+      }
+    ]
+  },
+  "onselectionchange(autofocus)": {
+    "description": "Fires when the caret is placed in an automatically focused text field",
+    "tags": [
+      {
+        "tag": "input",
+        "code": "<input onselectionchange=alert(1) autofocus>",
+        "browsers": ["chrome"],
+        "interaction": false
+      },
+      {
+        "tag": "textarea",
+        "code": "<textarea onselectionchange=alert(1) autofocus></textarea>",
+        "browsers": ["chrome"],
+        "interaction": false
+      }
+    ]
   }
 }
